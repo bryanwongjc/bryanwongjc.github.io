@@ -1,0 +1,187 @@
+{
+  "_readme": "All site text lives here. Edit this file, run `node build.mjs`, and the site in dist/ is rebuilt. Any value starting with TODO: shows as a highlighted placeholder on the page until you replace it. Source for every fact: Bryan's Nov 2026 résumé and applicant profile in bryanwongjc/exo-brain.",
+
+  "site": {
+    "url": "https://bryanwongjc.github.io/",
+    "title": "Bryan Wong — Mechanical & Robotics Engineer",
+    "description": "Bryan Wong (Wong Jing Cheng), NTU Mechanical Engineering (Robotics & Mechatronics). Robotics simulation, industrial AI and manufacturing quality, with experience at Apple, A*STAR ARTC, Schaeffler, HP and Seagate.",
+    "locale": "en_SG",
+    "ogImage": "assets/og-image.png"
+  },
+
+  "person": {
+    "name": "Bryan Wong",
+    "legalName": "Wong Jing Cheng",
+    "initials": "BW",
+    "role": "Mechanical & Robotics Engineer",
+    "tagline": "NPI · Industrial AI · Advanced Manufacturing",
+    "location": "Singapore",
+    "photo": "TODO: add a square headshot at assets/photo.jpg (at least 400 × 400 px)",
+    "email": "TODO: choose which email to show publicly (a public address attracts spam)",
+    "linkedin": "https://www.linkedin.com/in/wong-jing-cheng",
+    "github": "https://github.com/bryanwongjc",
+    "resumePdf": "TODO: add a public résumé PDF at assets/Bryan-Wong-Resume.pdf (no phone number or address)"
+  },
+
+  "hero": {
+    "eyebrow": "Mechanical Engineering · Robotics & Mechatronics · NTU",
+    "headline": "I build the bridge between **physical robots** and the **manufacturing data** that keeps them honest.",
+    "intro": "I'm Bryan, a Year-4 mechanical engineering student at Nanyang Technological University and an NTU President Research Scholar. I have calibrated mobile manipulators at **A*STAR ARTC**, trained humanoid policies in **NVIDIA Isaac Lab** at **Schaeffler**, and built manufacturing-quality analytics for **Apple Watch** NPI at **Apple**."
+  },
+
+  "nextChapter": {
+    "label": "Now",
+    "title": "Final-year project attachment at A*STAR ARTC",
+    "summary": "A 13-month attachment working on a digital twin in NVIDIA Isaac Sim.",
+    "details": [
+      { "k": "Organisation", "v": "A*STAR Advanced Remanufacturing and Technology Centre (ARTC)" },
+      { "k": "Location", "v": "Singapore" },
+      { "k": "Duration", "v": "Nov 2026 – Dec 2027" },
+      { "k": "Focus", "v": "Digital twin · NVIDIA Isaac Sim" }
+    ],
+    "note": "TODO: confirm with your ARTC supervisor what you may say publicly about the project before this goes live"
+  },
+
+  "testimonial": {
+    "quote": "TODO: paste a short quote from one of your recommendation letters, with the referee's permission to publish it",
+    "author": "TODO: referee name",
+    "title": "TODO: referee title, organisation"
+  },
+
+  "experience": [
+    {
+      "org": "Apple",
+      "role": "Manufacturing Quality Engineering Intern",
+      "period": "May – Nov 2026",
+      "type": "Six-month internship",
+      "points": [
+        "Owned a manufacturing-quality analytics workstream supporting Apple Watch NPI and ramp, working with supplier and cross-functional engineering teams on yield, cycle-time, equipment and readiness risks.",
+        "Built and scaled a validated analytics workflow that automated supplier-data cleaning, statistical visualisation and output checks; adopted across multiple engineering functions and ranked by the team as its highest-priority AI initiative.",
+        "Developed a near-real-time quality dashboard integrating signals across dozens of manufacturing stages and multiple suppliers.",
+        "Structured fragmented anodisation process data into a failure-analysis framework that prioritised root-cause hypotheses and guided corrective actions."
+      ],
+      "tags": ["NPI", "Supplier quality", "Analytics", "Dashboards"]
+    },
+    {
+      "org": "Schaeffler",
+      "role": "Humanoid Development Researcher",
+      "period": "Aug 2025 – May 2026",
+      "points": [
+        "Developed Isaac Lab environments and reinforcement-learning workflows under NVIDIA GR00T for humanoid pick-and-place, defining observation, action and reward structures.",
+        "Integrated Apple Vision Pro teleoperation and evaluated it against keyboard control on task success, completion time and trajectory smoothness to generate imitation-learning demonstrations."
+      ],
+      "tags": ["Isaac Lab", "GR00T", "Reinforcement learning", "Vision Pro"]
+    },
+    {
+      "org": "A*STAR ARTC",
+      "role": "Autonomous Systems & Robotics Intern",
+      "period": "May – Aug 2025",
+      "points": [
+        "Cut observed pick-and-place failures from about 50% to zero across validation trials with vision-based, station-independent calibration for a UR10e–MiR250 mobile manipulator, removing about an hour of daily recalibration.",
+        "Built CAD centre-of-mass and MATLAB Simscape models for a heavy-payload ABB–MiR mobile manipulator to define safe operating envelopes for normal motion and emergency stops.",
+        "Integrated ROS2, Open-RMF, URScript, Robotiq wrist vision and Modbus TCP into a multi-station workflow spanning CMM, parts and CNC stations."
+      ],
+      "tags": ["ROS2", "Open-RMF", "UR10e", "MiR250", "Simscape"]
+    },
+    {
+      "org": "Hewlett Packard",
+      "role": "Project Lead, NTU–HP",
+      "period": "Mar – Apr 2025",
+      "points": [
+        "Developed and validated an XGBoost classifier on more than 250,000 manufacturing records to predict production rejection outcomes.",
+        "Used SHAP feature analysis to identify the main rejection drivers and weigh false-rejection trade-offs."
+      ],
+      "tags": ["XGBoost", "SHAP", "Python"]
+    },
+    {
+      "org": "Seagate Technology",
+      "role": "Process Engineering Intern",
+      "period": "Apr – Jul 2024",
+      "points": [
+        "Identified and corrected a critical process lapse in a process handling about 3,000 media disks a day.",
+        "Ran root-cause analysis and process troubleshooting to strengthen compliance, yield control and line reliability."
+      ],
+      "tags": ["RCA", "Process engineering"]
+    },
+    {
+      "org": "Singapore Armed Forces",
+      "role": "Commando Detachment Medic",
+      "period": "Jun 2022 – Apr 2024",
+      "points": [
+        "Managed $200,000 of medical inventory and trained personnel in combat trauma protocols."
+      ],
+      "tags": ["National Service", "Leadership"]
+    },
+    {
+      "org": "STMicroelectronics",
+      "role": "Contract Manufacturing Technician",
+      "period": "Mar – Jun 2022",
+      "points": [
+        "Maintained 98% process accuracy in cleanroom wafer production while supporting equipment-reliability improvements."
+      ],
+      "tags": ["Cleanroom", "Semiconductor"]
+    }
+  ],
+
+  "projects": [
+    {
+      "title": "Behaviour Cloning vs PPO for control stability",
+      "meta": "NTU URECA research paper & poster · 2026",
+      "summary": "An empirical comparison of Behaviour Cloning and Proximal Policy Optimisation in NVIDIA Isaac Lab, measuring task success, completion time and trajectory smoothness in simulated robotic pick-and-place.",
+      "tags": ["Isaac Lab", "PPO", "Imitation learning"],
+      "link": "TODO: link to the paper or poster PDF if it can be public"
+    },
+    {
+      "title": "Station-independent calibration for a mobile manipulator",
+      "meta": "A*STAR ARTC · 2025",
+      "summary": "Vision-based calibration that let a UR10e arm on a MiR250 base pick reliably at any station, taking observed failures from about 50% to zero in validation trials.",
+      "tags": ["Computer vision", "UR10e", "MiR250", "ROS2"],
+      "link": ""
+    },
+    {
+      "title": "Predicting manufacturing rejections",
+      "meta": "NTU–HP · 2025",
+      "summary": "An XGBoost classifier trained on more than 250,000 production records, with SHAP analysis to explain which factors drive rejections.",
+      "tags": ["XGBoost", "SHAP", "Feature engineering"],
+      "link": ""
+    },
+    {
+      "title": "Smart Design Automation: a configurable tray base",
+      "meta": "Singapore Polytechnic FYP for Onn Wah Tech · 2022 · MAE FYP Silver Medal",
+      "summary": "DriveWorks + SolidWorks automation that generates the 3D model and drawings from customer inputs, a redesigned screw clamp fixture, and a SolidCAM strategy that machined both sides in under two hours with base flatness averaging 0.0079 mm against a 0.02 mm tolerance.",
+      "tags": ["DriveWorks", "SolidWorks", "SolidCAM", "Fixture design", "GD&T"],
+      "link": ""
+    }
+  ],
+
+  "skills": [
+    { "group": "Robotics & simulation", "items": ["ROS2", "NVIDIA Isaac Sim", "Isaac Lab", "GR00T", "Gazebo", "Open-RMF", "URScript", "MATLAB Simscape", "Simulink", "PID control", "Motion planning"] },
+    { "group": "Machine learning & data", "items": ["PyTorch", "TensorFlow", "XGBoost", "Reinforcement learning", "Supervised learning", "KNIME", "Tableau"] },
+    { "group": "Mechanical design", "items": ["SolidWorks", "Fusion 360", "Inventor", "Onshape", "DriveWorks", "Tolerance analysis", "GD&T"] },
+    { "group": "Manufacturing", "items": ["MasterCam", "SolidCAM", "CNC machining", "Precision tooling", "Cleanroom operations", "Root-cause analysis", "Yield improvement"] },
+    { "group": "Programming", "items": ["Python", "C++", "Linux", "Git", "Bash", "Modbus"] },
+    { "group": "Languages", "items": ["English", "Mandarin", "Russian (intermediate)"] }
+  ],
+
+  "education": [
+    {
+      "school": "Nanyang Technological University",
+      "degree": "B.Eng. Mechanical Engineering, Robotics & Mechatronics",
+      "period": "Aug 2024 – Dec 2027 (expected)",
+      "note": "NTU President Research Scholar"
+    },
+    {
+      "school": "Singapore Polytechnic",
+      "degree": "Diploma in Mechanical Engineering, Precision Engineering",
+      "period": "Apr 2019 – Mar 2022",
+      "note": "MAE Final-Year Project Silver Medalist"
+    }
+  ],
+
+  "training": [
+    "Stanford CS231n — Convolutional Neural Networks (2025)",
+    "MIT 6.S191 — Introduction to Deep Learning (2025)"
+  ],
+
+  "contactBlurb": "Open to robotics, industrial AI and manufacturing engineering internships for summer 2027."
+}
