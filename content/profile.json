@@ -16,8 +16,8 @@
     "role": "Mechanical & Robotics Engineer",
     "tagline": "NPI · Industrial AI · Advanced Manufacturing",
     "location": "Singapore",
-    "photo": "TODO: add a square headshot at assets/photo.jpg (at least 400 × 400 px)",
-    "email": "TODO: choose which email to show publicly (a public address attracts spam)",
+    "photo": "assets/photo.jpg",
+    "email": "bryan02wong@gmail.com",
     "linkedin": "https://www.linkedin.com/in/wong-jing-cheng",
     "github": "https://github.com/bryanwongjc",
     "resumePdf": "TODO: add a public résumé PDF at assets/Bryan-Wong-Resume.pdf (no phone number or address)"
