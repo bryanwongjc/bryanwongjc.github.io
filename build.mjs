@@ -227,6 +227,18 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
 </html>
 `;
 
+// ---------- checks (fail the build instead of publishing a broken page) ----------
+const problems = [];
+if (!drafts && /class="todo"|TODO:/.test(html)) problems.push("a TODO placeholder would appear on the public page");
+const localRefs = [...html.matchAll(/(?:src|href)="([^"#:]+?)(?:[?#][^"]*)?"/g)].map((m) => m[1]).filter((r) => r && r !== "./");
+for (const ref of new Set([...localRefs, site.ogImage])) {
+  if (!(await exists(ref))) problems.push(`missing local file: ${ref}`);
+}
+if (problems.length) {
+  console.error("Build stopped:\n- " + problems.join("\n- "));
+  process.exit(1);
+}
+
 // ---------- write ----------
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, "assets"), { recursive: true });

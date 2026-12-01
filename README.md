@@ -23,6 +23,9 @@ node build.mjs --inline   # also writes dist/preview.html (single file, CSS and 
 npx serve dist            # optional local preview
 ```
 
+## Build checks
+The build stops (and nothing deploys) if a `TODO:` value would show on the public page, or if the page points to a local file that doesn't exist (for example a renamed photo).
+
 ## Images
 - `assets/photo.jpg`: square headshot, picked up automatically.
 - `assets/og-image.png`: 1200 × 630 link-preview image for LinkedIn/WhatsApp (regenerate if your photo or title changes).
