@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Static site builder. No dependencies: needs only Node 18+.
 // Reads content/profile.json, renders src/ templates, writes dist/.
-// Usage: node build.mjs            -> builds dist/
+// Usage: node build.mjs            -> builds dist/ for production: TODO placeholders are left out
+//        node build.mjs --drafts   -> shows TODO placeholders as highlighted "To fill" marks (local preview only)
 //        node build.mjs --inline   -> also writes dist/preview.html with CSS/JS inlined (single-file preview)
+// The build fails if production output still contains a placeholder or points to a local file that does not exist.
 import { readFile, writeFile, mkdir, cp, rm, access } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, "dist");
+const drafts = process.argv.includes("--drafts");
 const data = JSON.parse(await readFile(join(root, "content/profile.json"), "utf8"));
 
 // ---------- helpers ----------
@@ -16,11 +19,12 @@ const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const isTodo = (v) => typeof v === "string" && v.startsWith("TODO:");
 const todos = [];
-// Escapes text, then turns **bold** into <strong>. TODO values become a visible placeholder.
+// Escapes text, then turns **bold** into <strong>. TODO values become a visible placeholder
+// with --drafts, and are left out of the production build.
 const text = (v) => {
   if (isTodo(v)) {
     todos.push(v.slice(5).trim());
-    return `<mark class="todo" title="Placeholder">${esc(v.slice(5).trim())}</mark>`;
+    return drafts ? `<mark class="todo" title="Placeholder">${esc(v.slice(5).trim())}</mark>` : "";
   }
   return esc(v).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 };
@@ -30,9 +34,15 @@ const exists = async (p) => access(join(root, p)).then(() => true, () => false);
 const tags = (list = []) =>
   list.length ? `<ul class="tags" aria-label="Tools and topics">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
 
+// A section shows in production only when none of its fields is still a TODO.
+const ready = (...vals) => drafts || vals.every((v) => !isTodo(v));
+
 const { site, person, hero, nextChapter: now, testimonial: quote, experience, projects, skills, education, training } = data;
 
 // ---------- sections ----------
+// Link-preview image: the configured one if the file exists, else the headshot.
+const ogImage = (await exists(site.ogImage)) ? site.ogImage : (await exists("assets/photo.jpg")) ? "assets/photo.jpg" : null;
+const ogCard = ogImage === site.ogImage ? "summary_large_image" : "summary";
 const photoPath = has(person.photo) ? person.photo : (await exists("assets/photo.jpg")) ? "assets/photo.jpg" : null;
 if (isTodo(person.photo) && !photoPath) todos.push(person.photo.slice(5).trim());
 const avatar = photoPath
@@ -71,9 +81,9 @@ const html = `<!doctype html>
 <meta property="og:title" content="${esc(site.title)}">
 <meta property="og:description" content="${esc(site.description)}">
 <meta property="og:url" content="${esc(site.url)}">
-<meta property="og:image" content="${esc(new URL(site.ogImage, site.url).href)}">
+${ogImage ? `<meta property="og:image" content="${esc(new URL(ogImage, site.url).href)}">` : ""}
 <meta property="og:locale" content="${esc(site.locale)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="${ogCard}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 <script>/* set theme before paint to avoid a flash */try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -128,11 +138,11 @@ const html = `<!doctype html>
       <h2 id="now-title">${text(now.title)}</h2>
       <p>${text(now.summary)}</p>
       <dl class="grid-dl">${now.details.map((d) => `<div><dt>${text(d.k)}</dt><dd>${text(d.v)}</dd></div>`).join("")}</dl>
-      ${now.note ? `<p class="small">${text(now.note)}</p>` : ""}
+      ${now.note && ready(now.note) ? `<p class="small">${text(now.note)}</p>` : ""}
     </div>
   </section>
 
-  ${quote && quote.quote ? `<section class="wrap" aria-label="Recommendation">
+  ${quote && quote.quote && ready(quote.quote, quote.author, quote.title) ? `<section class="wrap" aria-label="Recommendation">
     <figure class="quote">
       <blockquote><p>${text(quote.quote)}</p></blockquote>
       <figcaption>${text(quote.author)} · ${text(quote.title)}</figcaption>
@@ -161,7 +171,7 @@ const html = `<!doctype html>
         <h3>${has(p.link) ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p>${text(p.summary)}</p>
         ${tags(p.tags)}
-        ${isTodo(p.link) ? `<p class="small">${text(p.link)}</p>` : ""}
+        ${isTodo(p.link) && drafts ? `<p class="small">${text(p.link)}</p>` : ""}
       </article>`).join("")}
     </div>
   </section>
@@ -225,6 +235,22 @@ if (process.argv.includes("--inline")) {
   await writeFile(join(out, "preview.html"), single);
 }
 
+// ---------- checks ----------
+// Every local file the page points to must exist, and production must not show placeholders.
+const problems = [];
+const refs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map((m) => m[1])
+  .filter((u) => !/^(https?:|mailto:|tel:|data:|\/\/)/.test(u));
+for (const r of new Set(refs)) if (!(await exists(r))) problems.push(`missing local file: ${r}`);
+if (!drafts && /class="todo"|TODO:/.test(html)) problems.push("a TODO placeholder reached the production page");
+
+// List every TODO in the content, including ones in sections left out of the page.
+const walk = (v) => (isTodo(v) ? todos.push(v.slice(5).trim()) : v && typeof v === "object" && Object.values(v).forEach(walk));
+walk(data);
 const unique = [...new Set(todos)];
-console.log(`Built dist/ (${(html.length / 1024).toFixed(1)} KB).`);
-if (unique.length) console.log(`\n${unique.length} placeholder(s) still to fill:\n- ` + unique.join("\n- "));
+console.log(`Built dist/ (${(html.length / 1024).toFixed(1)} KB)${drafts ? " with placeholders shown (--drafts)" : ""}.`);
+if (!ogImage || ogImage !== site.ogImage) console.log(`Note: ${site.ogImage} not found; link previews use ${ogImage ?? "no image"}.`);
+if (unique.length) console.log(`\n${unique.length} placeholder(s) still to fill${drafts ? "" : " (hidden from the live page)"}:\n- ` + unique.join("\n- "));
+if (problems.length) {
+  console.error(`\nBuild check failed:\n- ` + problems.join("\n- "));
+  process.exit(1);
+}

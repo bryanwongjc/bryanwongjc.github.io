@@ -1,5 +1,5 @@
 {
-  "_readme": "All site text lives here. Edit this file, run `node build.mjs`, and the site in dist/ is rebuilt. Any value starting with TODO: shows as a highlighted placeholder on the page until you replace it. Source for every fact: Bryan's Nov 2026 résumé and applicant profile in bryanwongjc/exo-brain.",
+  "_readme": "All site text lives here. Edit this file, run `node build.mjs`, and the site in dist/ is rebuilt. Any value starting with TODO: is left out of the live page until you replace it (run `node build.mjs --drafts` to see it highlighted). Source for every fact: Bryan's Nov 2026 résumé and applicant profile in bryanwongjc/exo-brain.",
 
   "site": {
     "url": "https://bryanwongjc.github.io/",
