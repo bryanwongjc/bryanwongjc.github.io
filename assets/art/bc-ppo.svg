@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a smooth and a jittery trajectory compared on one plot">
+  <path d="M40 20 L40 180 L380 180" class="a-ln"/>
+  <path d="M40 160 C120 150, 180 60, 360 50" class="a-acc a-arm2"/>
+  <path d="M40 162 L60 150 L72 158 L90 136 L104 142 L120 118 L134 126 L150 100 L166 108 L184 86 L200 92 L222 72 L238 80 L262 62 L282 68 L310 56 L330 60 L360 54" class="a-ln a-thin2"/>
+  <circle cx="360" cy="50" r="6" class="a-acc a-accfill"/>
+  <text x="300" y="36" class="a-txt">GOAL</text>
+  <text x="50" y="204" class="a-txt">TIME →</text>
+  <rect x="250" y="120" width="12" height="3" class="a-accfill"/><text x="268" y="125" class="a-txt">SMOOTH</text>
+  <rect x="250" y="140" width="12" height="2" class="a-inkfill"/><text x="268" y="145" class="a-txt">JITTERY</text>
+</svg>

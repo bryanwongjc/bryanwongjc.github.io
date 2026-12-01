@@ -36,12 +36,17 @@ const tags = (list = []) =>
 const { site, person, hero, nextChapter: now, testimonial: quote, experience, projects, skills, education, training, highlights = [] } = data;
 const mainXp = experience.filter((e) => !e.additional);
 const moreXp = experience.filter((e) => e.additional);
+// Inline SVG illustrations from assets/art/<name>.svg so they follow the light/dark theme.
+const art = async (name) => (name && (await exists(`assets/art/${name}.svg`)) ? (await readFile(join(root, `assets/art/${name}.svg`), "utf8")).trim() : "");
+const heroArt = await art(hero.art);
+const projectArt = await Promise.all(projects.map((p) => art(p.art)));
+const monogram = (org) => org.replace(/[^A-Za-z* ]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
-        <div class="xp__when"><time>${esc(e.period)}</time>${e.type ? `<span>${esc(e.type)}</span>` : ""}</div>
+        <span class="mono" aria-hidden="true">${esc(e.mono || monogram(e.org))}</span>
         <div class="xp__body">
-          <h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3>
-          <ul>${e.points.map((p) => `<li>${text(p)}</li>`).join("")}</ul>
-          ${tags(e.tags)}
+          <div class="xp__head"><h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3><time>${esc(e.period)}</time></div>
+          <p>${text(e.summary || e.points[0])}</p>
+          ${e.points?.length ? `<details><summary>Details</summary><ul>${e.points.map((p) => `<li>${text(p)}</li>`).join("")}</ul>${tags(e.tags)}</details>` : ""}
         </div>
       </li>`;
 
@@ -59,11 +64,7 @@ const resumeBtn = has(person.resumePdf)
   ? `<a class="btn btn--ghost" href="${esc(person.resumePdf)}">Résumé (PDF)</a>`
   : drafts ? text(person.resumePdf) : "";
 
-const timeline = experience
-  .slice()
-  .reverse()
-  .map((e) => `<li><a href="#exp-${slug(e.org)}">${esc(e.org)}</a><span>${esc(e.period.split("–").pop().trim().slice(-4))}</span></li>`)
-  .join("");
+
 
 function slug(s) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -114,8 +115,8 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
     <a class="brand" href="#top" aria-label="${esc(person.name)}, home"><span class="brand__mark" aria-hidden="true">${esc(person.initials)}</span><span>${esc(person.name)}</span></a>
     <nav aria-label="Primary">
       <ul>
+        <li><a href="#projects">Work</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -128,28 +129,46 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
 
 <main id="main">
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    ${avatar}
-    <p class="eyebrow">${text(hero.eyebrow)}</p>
-    <h1 id="hero-title">${text(hero.headline)}</h1>
-    <p class="lede">${text(hero.intro)}</p>
-    <div class="actions">
-      ${resumeBtn}
-      ${has(person.linkedin) ? `<a class="btn btn--ghost" href="${esc(person.linkedin)}" rel="me noopener">LinkedIn</a>` : ""}
-      ${emailBtn}
+    <div class="hero__text">
+      ${avatar}
+      <p class="eyebrow">${text(hero.eyebrow)}</p>
+      <h1 id="hero-title">${text(hero.headline)}</h1>
+      <p class="lede">${text(hero.intro)}</p>
+      <div class="actions">
+        ${emailBtn}
+        ${has(person.linkedin) ? `<a class="btn btn--ghost" href="${esc(person.linkedin)}" rel="me noopener">LinkedIn</a>` : ""}
+        ${resumeBtn}
+      </div>
     </div>
-    <ol class="trail" aria-label="Career timeline, oldest first">${timeline}<li class="trail__now"><a href="#now">ARTC FYP</a><span>Now</span></li></ol>
+    ${heroArt ? `<div class="hero__art art">${heroArt}</div>` : ""}
   </section>
 
   ${highlights.length ? `<section class="wrap" aria-label="Selected results">
     <ul class="stats">${highlights.map((h) => `<li><strong>${esc(h.value)}</strong><span>${text(h.label)}</span></li>`).join("")}</ul>
   </section>` : ""}
 
-  <section class="wrap" id="now" aria-labelledby="now-title">
+  <section class="wrap section" id="projects" aria-labelledby="proj-title">
+    <h2 class="section__title" id="proj-title">Selected work</h2>
+    <div class="cards">
+      ${projects.map((p, i) => `<article class="card">
+        ${projectArt[i] ? `<div class="card__art art">${projectArt[i]}</div>` : ""}
+        <div class="card__body">
+          <p class="card__meta">${text(p.meta)}</p>
+          <h3>${has(p.link) ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
+          <p>${text(p.summary)}</p>
+          ${tags(p.tags.slice(0, 3))}
+          ${isTodo(p.link) && drafts ? `<p class="small">${text(p.link)}</p>` : ""}
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>
+
+  <section class="wrap section" id="now" aria-labelledby="now-title">
     <div class="now">
       <p class="label"><span class="pulse" aria-hidden="true"></span>${text(now.label)}</p>
       <h2 id="now-title">${text(now.title)}</h2>
       <p>${text(now.summary)}</p>
-      <dl class="grid-dl">${now.details.map((d) => `<div><dt>${text(d.k)}</dt><dd>${text(d.v)}</dd></div>`).join("")}</dl>
+      <dl class="grid-dl">${now.details.filter((d) => d.k !== "Organisation").map((d) => `<div><dt>${text(d.k)}</dt><dd>${text(d.v)}</dd></div>`).join("")}</dl>
       ${now.note && text(now.note) ? `<p class="small">${text(now.note)}</p>` : ""}
     </div>
   </section>
@@ -162,36 +181,23 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
   </section>` : ""}
 
   <section class="wrap section" id="experience" aria-labelledby="exp-title">
-    <h2 class="section__title" id="exp-title"><span>01</span>Experience</h2>
+    <h2 class="section__title" id="exp-title">Experience</h2>
     <ol class="xp">
       ${mainXp.map(xpItem).join("")}
     </ol>
-    ${moreXp.length ? `<h3 class="sub">Earlier experience</h3>
-    <ul class="xp-more">${moreXp.map((e) => `<li id="exp-${slug(e.org)}"><div><strong>${esc(e.role)}</strong> · ${esc(e.org)}</div><time>${esc(e.period)}</time><p>${text(e.points[0])}</p></li>`).join("")}</ul>` : ""}
-  </section>
-
-  <section class="wrap section" id="projects" aria-labelledby="proj-title">
-    <h2 class="section__title" id="proj-title"><span>02</span>Projects &amp; research</h2>
-    <div class="cards">
-      ${projects.map((p) => `<article class="card">
-        <p class="card__meta">${text(p.meta)}</p>
-        <h3>${has(p.link) ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
-        <p>${text(p.summary)}</p>
-        ${tags(p.tags)}
-        ${isTodo(p.link) && drafts ? `<p class="small">${text(p.link)}</p>` : ""}
-      </article>`).join("")}
-    </div>
+    ${moreXp.length ? `<h3 class="sub">Earlier</h3>
+    <ul class="xp-more">${moreXp.map((e) => `<li id="exp-${slug(e.org)}"><div><strong>${esc(e.role)}</strong> · ${esc(e.org)}</div><time>${esc(e.period)}</time></li>`).join("")}</ul>` : ""}
   </section>
 
   <section class="wrap section" id="skills" aria-labelledby="skills-title">
-    <h2 class="section__title" id="skills-title"><span>03</span>Skills</h2>
+    <h2 class="section__title" id="skills-title">Skills</h2>
     <dl class="skills">
       ${skills.map((s) => `<div><dt>${esc(s.group)}</dt><dd>${tags(s.items)}</dd></div>`).join("")}
     </dl>
   </section>
 
   <section class="wrap section" id="education" aria-labelledby="edu-title">
-    <h2 class="section__title" id="edu-title"><span>04</span>Education</h2>
+    <h2 class="section__title" id="edu-title">Education</h2>
     <ul class="edu">
       ${education.map((e) => `<li>
         <h3>${esc(e.school)}</h3>
@@ -199,7 +205,6 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
         <p class="small"><time>${esc(e.period)}</time> · ${esc(e.note)}</p>
       </li>`).join("")}
     </ul>
-    ${training?.length ? `<h3 class="sub">Further training</h3><ul class="plain">${training.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
   </section>
 
   <section class="wrap section contact" id="contact" aria-labelledby="contact-title">

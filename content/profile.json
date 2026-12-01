@@ -21,32 +21,33 @@
     "resumePdf": "TODO: add a public résumé PDF at assets/Bryan-Wong-Resume.pdf (no phone number or address)"
   },
   "hero": {
-    "eyebrow": "Mechanical Engineering · Robotics & Mechatronics · NTU",
-    "headline": "I build the bridge between **physical robots** and the **manufacturing data** that keeps them honest.",
-    "intro": "I'm Bryan, a Year-4 mechanical engineering student at Nanyang Technological University and an NTU President Research Scholar. I have calibrated mobile manipulators at **A*STAR ARTC**, trained humanoid policies in **NVIDIA Isaac Lab** at **Schaeffler**, and built manufacturing-quality analytics for **Apple Watch** NPI at **Apple**."
+    "eyebrow": "NTU Mechanical Engineering · Robotics & Mechatronics",
+    "headline": "Robots, simulation and **manufacturing data**.",
+    "intro": "Year-4 engineering student and NTU President Research Scholar. Interned at **Apple**, **A*STAR ARTC**, **Schaeffler** and **HP**.",
+    "art": "hero"
   },
   "highlights": [
     {
       "value": "~50% → 0",
-      "label": "pick-and-place failures after vision-based calibration (A*STAR ARTC)"
+      "label": "pick-and-place failures · ARTC"
     },
     {
       "value": "250,000+",
-      "label": "manufacturing records modelled to predict rejections (NTU–HP)"
+      "label": "production records modelled · HP"
     },
     {
       "value": "6 months",
-      "label": "manufacturing quality engineering for Apple Watch NPI (Apple)"
+      "label": "quality engineering · Apple Watch"
     },
     {
       "value": "0.0079 mm",
-      "label": "average base flatness against a 0.02 mm tolerance (SP FYP, Silver Medal)"
+      "label": "flatness vs 0.02 mm spec · SP FYP"
     }
   ],
   "nextChapter": {
     "label": "Now",
     "title": "Final-year project attachment at A*STAR ARTC",
-    "summary": "A 13-month attachment working on a digital twin in NVIDIA Isaac Sim.",
+    "summary": "Building a digital twin in NVIDIA Isaac Sim.",
     "details": [
       {
         "k": "Organisation",
@@ -89,7 +90,9 @@
         "Supplier quality",
         "Analytics",
         "Dashboards"
-      ]
+      ],
+      "summary": "Quality analytics and dashboards for Apple Watch NPI and ramp.",
+      "mono": "Ap"
     },
     {
       "org": "Schaeffler",
@@ -104,7 +107,9 @@
         "GR00T",
         "Reinforcement learning",
         "Vision Pro"
-      ]
+      ],
+      "summary": "Humanoid pick-and-place in Isaac Lab, with Vision Pro teleoperation.",
+      "mono": "Sc"
     },
     {
       "org": "A*STAR ARTC",
@@ -121,7 +126,9 @@
         "UR10e",
         "MiR250",
         "Simscape"
-      ]
+      ],
+      "summary": "Vision calibration that took pick-and-place failures from ~50% to zero.",
+      "mono": "A*"
     },
     {
       "org": "Hewlett Packard",
@@ -135,7 +142,9 @@
         "XGBoost",
         "SHAP",
         "Python"
-      ]
+      ],
+      "summary": "XGBoost model on 250,000+ records to predict rejections.",
+      "mono": "HP"
     },
     {
       "org": "Seagate Technology",
@@ -149,7 +158,8 @@
         "RCA",
         "Process engineering"
       ],
-      "additional": true
+      "additional": true,
+      "summary": "Found and fixed a critical lapse on a 3,000-disk-a-day process."
     },
     {
       "org": "Singapore Armed Forces",
@@ -162,7 +172,8 @@
         "National Service",
         "Leadership"
       ],
-      "additional": true
+      "additional": true,
+      "summary": "Commando detachment medic; managed $200,000 of medical inventory."
     },
     {
       "org": "STMicroelectronics",
@@ -175,48 +186,52 @@
         "Cleanroom",
         "Semiconductor"
       ],
-      "additional": true
+      "additional": true,
+      "summary": "98% process accuracy in cleanroom wafer production."
     }
   ],
   "projects": [
     {
-      "title": "Behaviour Cloning vs PPO for control stability",
-      "meta": "NTU URECA research paper & poster · 2026",
-      "summary": "An empirical comparison of Behaviour Cloning and Proximal Policy Optimisation in NVIDIA Isaac Lab, measuring task success, completion time and trajectory smoothness in simulated robotic pick-and-place.",
+      "title": "BC vs PPO for robot control",
+      "meta": "NTU URECA paper & poster · 2026",
+      "summary": "Behaviour Cloning vs PPO in Isaac Lab: which gives smoother, more stable control?",
       "tags": [
         "Isaac Lab",
         "PPO",
         "Imitation learning"
       ],
-      "link": "TODO: link to the paper or poster PDF if it can be public"
+      "link": "TODO: link to the paper or poster PDF if it can be public",
+      "art": "bc-ppo"
     },
     {
-      "title": "Station-independent calibration for a mobile manipulator",
+      "title": "Mobile manipulator calibration",
       "meta": "A*STAR ARTC · 2025",
-      "summary": "Vision-based calibration that let a UR10e arm on a MiR250 base pick reliably at any station, taking observed failures from about 50% to zero in validation trials.",
+      "summary": "Station-independent vision calibration for a UR10e on a MiR250. Failures ~50% → 0.",
       "tags": [
         "Computer vision",
         "UR10e",
         "MiR250",
         "ROS2"
       ],
-      "link": ""
+      "link": "",
+      "art": "calibration"
     },
     {
       "title": "Predicting manufacturing rejections",
       "meta": "NTU–HP · 2025",
-      "summary": "An XGBoost classifier trained on more than 250,000 production records, with SHAP analysis to explain which factors drive rejections.",
+      "summary": "XGBoost on 250,000+ production records, with SHAP to explain what drives rejections.",
       "tags": [
         "XGBoost",
         "SHAP",
         "Feature engineering"
       ],
-      "link": ""
+      "link": "",
+      "art": "rejection"
     },
     {
-      "title": "Smart Design Automation: a configurable tray base",
-      "meta": "Singapore Polytechnic FYP for Onn Wah Tech · 2022 · MAE FYP Silver Medal",
-      "summary": "DriveWorks + SolidWorks automation that generates the 3D model and drawings from customer inputs, a redesigned screw clamp fixture, and a SolidCAM strategy that machined both sides in under two hours with base flatness averaging 0.0079 mm against a 0.02 mm tolerance.",
+      "title": "Configurable tray base",
+      "meta": "SP FYP for Onn Wah Tech · 2022 · Silver Medal",
+      "summary": "CAD automation, a new fixture and a CAM strategy. Both sides machined in under 2 h, flatness 0.0079 mm.",
       "tags": [
         "DriveWorks",
         "SolidWorks",
@@ -224,7 +239,8 @@
         "Fixture design",
         "GD&T"
       ],
-      "link": ""
+      "link": "",
+      "art": "tray-base"
     }
   ],
   "skills": [
@@ -236,12 +252,7 @@
         "Isaac Lab",
         "GR00T",
         "Gazebo",
-        "Open-RMF",
-        "URScript",
-        "MATLAB Simscape",
-        "Simulink",
-        "PID control",
-        "Motion planning"
+        "Open-RMF"
       ]
     },
     {
@@ -252,8 +263,7 @@
         "XGBoost",
         "Reinforcement learning",
         "Supervised learning",
-        "KNIME",
-        "Tableau"
+        "KNIME"
       ]
     },
     {
@@ -264,8 +274,7 @@
         "Inventor",
         "Onshape",
         "DriveWorks",
-        "Tolerance analysis",
-        "GD&T"
+        "Tolerance analysis"
       ]
     },
     {
@@ -276,8 +285,7 @@
         "CNC machining",
         "Precision tooling",
         "Cleanroom operations",
-        "Root-cause analysis",
-        "Yield improvement"
+        "Root-cause analysis"
       ]
     },
     {
@@ -318,5 +326,5 @@
     "Stanford CS231n — Convolutional Neural Networks (2025)",
     "MIT 6.S191 — Introduction to Deep Learning (2025)"
   ],
-  "contactBlurb": "Open to robotics, industrial AI and manufacturing engineering internships for summer 2027."
+  "contactBlurb": "Open to robotics, industrial AI and manufacturing internships for summer 2027."
 }

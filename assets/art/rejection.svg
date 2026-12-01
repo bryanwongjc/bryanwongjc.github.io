@@ -1,0 +1,9 @@
+<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: horizontal bars ranking which factors drive rejections">
+  <line x1="120" y1="24" x2="120" y2="196" class="a-ln"/>
+  <g class="a-txt" text-anchor="end"><text x="110" y="44">FACTOR A</text><text x="110" y="80">FACTOR B</text><text x="110" y="116">FACTOR C</text><text x="110" y="152">FACTOR D</text><text x="110" y="188">FACTOR E</text></g>
+  <rect x="120" y="32" width="230" height="16" class="a-accfill"/>
+  <rect x="120" y="68" width="168" height="16" class="a-accfill a-o7"/>
+  <rect x="120" y="104" width="120" height="16" class="a-inkfill a-o5"/>
+  <rect x="120" y="140" width="84" height="16" class="a-inkfill a-o3"/>
+  <rect x="120" y="176" width="46" height="16" class="a-inkfill a-o2"/>
+</svg>

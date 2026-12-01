@@ -188,3 +188,55 @@ strong { font-weight: 650; }
   .stats span { font-size: .8125rem; }
   .hero { padding-bottom: 16px; }
 }
+
+/* ===== Illustrations (inline SVG, themed) ===== */
+:root { --art-line: color-mix(in srgb, var(--ink) 70%, transparent); --art-fill: var(--surface); --art-dot: color-mix(in srgb, var(--ink) 18%, transparent); }
+.art svg { display: block; width: 100%; height: auto; }
+.art .a-ln { fill: none; stroke: var(--art-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .a-fill { fill: var(--art-fill); }
+.art .a-thin { stroke-width: 1.25; }
+.art .a-thin2 { stroke-width: 1.5; }
+.art .a-arm { stroke-width: 10; stroke: var(--ink); }
+.art .a-arm2 { stroke-width: 6; stroke: var(--accent); fill: none; stroke-linecap: round; }
+.art .a-acc { fill: none; stroke: var(--accent); stroke-width: 2; }
+.art .a-accfill { fill: var(--accent); }
+.art .a-inkfill { fill: var(--ink); }
+.art .a-dash { stroke-dasharray: 5 5; }
+.art .a-dot { fill: var(--art-dot); }
+.art .a-o7 { opacity: .7 } .art .a-o5 { opacity: .5 } .art .a-o3 { opacity: .3 } .art .a-o2 { opacity: .2 }
+.art .a-txt { font: 600 11px var(--mono); letter-spacing: .06em; fill: var(--muted); }
+.art .a-acctxt { fill: var(--accent); }
+
+/* Hero with illustration */
+.hero { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1.1fr 1fr; gap: 48px; } }
+.hero__text { min-width: 0; }
+.hero h1 { max-width: 14ch; }
+.hero__art { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+@media (max-width: 899px) { .hero__art { max-width: 520px; } }
+
+/* Project cards with art */
+.card { padding: 0; overflow: hidden; }
+.card__art { background: var(--bg); border-bottom: 1px solid var(--line); padding: 20px 24px; aspect-ratio: 400 / 220; }
+.card__art svg { height: 100%; }
+.card__body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.card__body > p:not(.card__meta):not(.small) { color: var(--muted); font-size: .9688rem; margin-bottom: 0; }
+.card__body .tags { margin-top: auto; padding-top: 14px; }
+
+/* Experience with monogram + collapsible details */
+.xp__item { grid-template-columns: 44px 1fr !important; gap: 16px; }
+.mono { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: 700 .875rem var(--mono); }
+.xp__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.xp__head h3 { margin: 0; }
+.xp__head time { font: .8125rem var(--mono); color: var(--muted); white-space: nowrap; }
+.xp__body > p { margin: 6px 0 0; color: var(--muted); }
+details { margin-top: 8px; }
+summary { cursor: pointer; font: 600 .8125rem var(--mono); color: var(--accent); list-style: none; display: inline-flex; gap: 6px; align-items: center; min-height: 32px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; }
+details[open] summary::after { content: "−"; }
+details ul { margin: 6px 0 0; padding-left: 1.1em; }
+.xp-more li { grid-template-columns: 1fr auto; }
+.section__title { border-bottom: 0; padding-bottom: 0; margin-bottom: 16px; }
+.section { padding-block: 56px 0; }
+.hero h1 { max-width: 17ch; font-size: clamp(2rem, 4.6vw, 3.25rem); }

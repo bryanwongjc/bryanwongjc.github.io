@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: technical drawing of a tray base with a grid of islands and a flatness callout">
+  <rect x="50" y="40" width="260" height="120" class="a-ln a-fill"/>
+  <g class="a-ln a-fill">
+    <rect x="70" y="58" width="36" height="24"/><rect x="122" y="58" width="36" height="24"/><rect x="174" y="58" width="36" height="24"/><rect x="226" y="58" width="36" height="24"/>
+    <rect x="70" y="100" width="36" height="24"/><rect x="122" y="100" width="36" height="24"/><rect x="174" y="100" width="36" height="24"/><rect x="226" y="100" width="36" height="24"/>
+  </g>
+  <rect x="174" y="100" width="36" height="24" class="a-acc a-accfill a-o3"/>
+  <path d="M50 182 L310 182 M50 176 L50 188 M310 176 L310 188" class="a-ln a-thin"/>
+  <text x="180" y="204" class="a-txt" text-anchor="middle">325</text>
+  <path d="M332 40 L332 160 M326 40 L338 40 M326 160 L338 160" class="a-ln a-thin"/>
+  <text x="346" y="104" class="a-txt">125</text>
+  <rect x="210" y="8" width="100" height="22" class="a-acc"/>
+  <line x1="243" y1="8" x2="243" y2="30" class="a-acc"/>
+  <path d="M218 22 L236 22 M221 16 L239 16" class="a-acc a-thin"/>
+  <text x="250" y="24" class="a-txt a-acctxt">0.02</text>
+  <line x1="260" y1="30" x2="260" y2="40" class="a-acc a-thin"/>
+</svg>
