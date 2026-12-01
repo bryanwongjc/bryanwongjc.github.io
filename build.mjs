@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Static site builder. No dependencies: needs only Node 18+.
 // Reads content/profile.json, renders src/ templates, writes dist/.
-// Usage: node build.mjs            -> builds dist/
+// Usage: node build.mjs            -> builds dist/ (public: unfinished TODO items are left out)
+//        node build.mjs --drafts   -> shows TODO items as yellow placeholders, for reviewing gaps
 //        node build.mjs --inline   -> also writes dist/preview.html with CSS/JS inlined (single-file preview)
 import { readFile, writeFile, mkdir, cp, rm, access } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -15,11 +16,13 @@ const data = JSON.parse(await readFile(join(root, "content/profile.json"), "utf8
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const isTodo = (v) => typeof v === "string" && v.startsWith("TODO:");
+const drafts = process.argv.includes("--drafts");
 const todos = [];
 // Escapes text, then turns **bold** into <strong>. TODO values become a visible placeholder.
 const text = (v) => {
   if (isTodo(v)) {
     todos.push(v.slice(5).trim());
+    if (!drafts) return "";
     return `<mark class="todo" title="Placeholder">${esc(v.slice(5).trim())}</mark>`;
   }
   return esc(v).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -30,21 +33,31 @@ const exists = async (p) => access(join(root, p)).then(() => true, () => false);
 const tags = (list = []) =>
   list.length ? `<ul class="tags" aria-label="Tools and topics">${list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
 
-const { site, person, hero, nextChapter: now, testimonial: quote, experience, projects, skills, education, training } = data;
+const { site, person, hero, nextChapter: now, testimonial: quote, experience, projects, skills, education, training, highlights = [] } = data;
+const mainXp = experience.filter((e) => !e.additional);
+const moreXp = experience.filter((e) => e.additional);
+const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
+        <div class="xp__when"><time>${esc(e.period)}</time>${e.type ? `<span>${esc(e.type)}</span>` : ""}</div>
+        <div class="xp__body">
+          <h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3>
+          <ul>${e.points.map((p) => `<li>${text(p)}</li>`).join("")}</ul>
+          ${tags(e.tags)}
+        </div>
+      </li>`;
 
 // ---------- sections ----------
 const photoPath = has(person.photo) ? person.photo : (await exists("assets/photo.jpg")) ? "assets/photo.jpg" : null;
 if (isTodo(person.photo) && !photoPath) todos.push(person.photo.slice(5).trim());
 const avatar = photoPath
-  ? `<img class="avatar" src="${esc(photoPath)}" alt="Portrait of ${esc(person.name)}" width="112" height="112">`
+  ? `<img class="avatar" src="${esc(photoPath)}" alt="Portrait of ${esc(person.name)}" width="112" height="112" fetchpriority="high" decoding="async">`
   : `<div class="avatar avatar--initials" role="img" aria-label="${esc(person.name)}">${esc(person.initials)}</div>`;
 
 const emailBtn = has(person.email)
   ? `<button class="btn" type="button" data-copy="${esc(person.email)}">Copy email</button><span class="sr-status" role="status" aria-live="polite"></span>`
-  : text(person.email);
+  : drafts ? text(person.email) : "";
 const resumeBtn = has(person.resumePdf)
   ? `<a class="btn btn--ghost" href="${esc(person.resumePdf)}">Résumé (PDF)</a>`
-  : text(person.resumePdf);
+  : drafts ? text(person.resumePdf) : "";
 
 const timeline = experience
   .slice()
@@ -75,6 +88,11 @@ const html = `<!doctype html>
 <meta property="og:locale" content="${esc(site.locale)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(person.name)}, ${esc(person.role)}">
+${drafts ? '<meta name="robots" content="noindex">' : ""}
 <link rel="stylesheet" href="assets/styles.css">
 <script>/* set theme before paint to avoid a flash */try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify({
@@ -122,17 +140,21 @@ const html = `<!doctype html>
     <ol class="trail" aria-label="Career timeline, oldest first">${timeline}<li class="trail__now"><a href="#now">ARTC FYP</a><span>Now</span></li></ol>
   </section>
 
+  ${highlights.length ? `<section class="wrap" aria-label="Selected results">
+    <ul class="stats">${highlights.map((h) => `<li><strong>${esc(h.value)}</strong><span>${text(h.label)}</span></li>`).join("")}</ul>
+  </section>` : ""}
+
   <section class="wrap" id="now" aria-labelledby="now-title">
     <div class="now">
       <p class="label"><span class="pulse" aria-hidden="true"></span>${text(now.label)}</p>
       <h2 id="now-title">${text(now.title)}</h2>
       <p>${text(now.summary)}</p>
       <dl class="grid-dl">${now.details.map((d) => `<div><dt>${text(d.k)}</dt><dd>${text(d.v)}</dd></div>`).join("")}</dl>
-      ${now.note ? `<p class="small">${text(now.note)}</p>` : ""}
+      ${now.note && text(now.note) ? `<p class="small">${text(now.note)}</p>` : ""}
     </div>
   </section>
 
-  ${quote && quote.quote ? `<section class="wrap" aria-label="Recommendation">
+  ${quote && quote.quote && (drafts || !isTodo(quote.quote)) ? `<section class="wrap" aria-label="Recommendation">
     <figure class="quote">
       <blockquote><p>${text(quote.quote)}</p></blockquote>
       <figcaption>${text(quote.author)} · ${text(quote.title)}</figcaption>
@@ -142,15 +164,10 @@ const html = `<!doctype html>
   <section class="wrap section" id="experience" aria-labelledby="exp-title">
     <h2 class="section__title" id="exp-title"><span>01</span>Experience</h2>
     <ol class="xp">
-      ${experience.map((e) => `<li class="xp__item" id="exp-${slug(e.org)}">
-        <div class="xp__when"><time>${esc(e.period)}</time>${e.type ? `<span>${esc(e.type)}</span>` : ""}</div>
-        <div class="xp__body">
-          <h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3>
-          <ul>${e.points.map((p) => `<li>${text(p)}</li>`).join("")}</ul>
-          ${tags(e.tags)}
-        </div>
-      </li>`).join("")}
+      ${mainXp.map(xpItem).join("")}
     </ol>
+    ${moreXp.length ? `<h3 class="sub">Earlier experience</h3>
+    <ul class="xp-more">${moreXp.map((e) => `<li id="exp-${slug(e.org)}"><div><strong>${esc(e.role)}</strong> · ${esc(e.org)}</div><time>${esc(e.period)}</time><p>${text(e.points[0])}</p></li>`).join("")}</ul>` : ""}
   </section>
 
   <section class="wrap section" id="projects" aria-labelledby="proj-title">
@@ -161,7 +178,7 @@ const html = `<!doctype html>
         <h3>${has(p.link) ? `<a href="${esc(p.link)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
         <p>${text(p.summary)}</p>
         ${tags(p.tags)}
-        ${isTodo(p.link) ? `<p class="small">${text(p.link)}</p>` : ""}
+        ${isTodo(p.link) && drafts ? `<p class="small">${text(p.link)}</p>` : ""}
       </article>`).join("")}
     </div>
   </section>
@@ -225,6 +242,8 @@ if (process.argv.includes("--inline")) {
   await writeFile(join(out, "preview.html"), single);
 }
 
-const unique = [...new Set(todos)];
+// List every TODO in the content file, whether or not it was rendered.
+const walk = (v) => (typeof v === "string" ? (isTodo(v) ? [v.slice(5).trim()] : []) : v && typeof v === "object" ? Object.values(v).flatMap(walk) : []);
+const unique = [...new Set(walk(data))];
 console.log(`Built dist/ (${(html.length / 1024).toFixed(1)} KB).`);
 if (unique.length) console.log(`\n${unique.length} placeholder(s) still to fill:\n- ` + unique.join("\n- "));

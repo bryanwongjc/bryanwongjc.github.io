@@ -14,7 +14,7 @@ A small static site with no framework and no dependencies. Content and layout ar
 1. Edit `content/profile.json` on github.com (pencil icon) and commit to `main`.
 2. GitHub Actions rebuilds and publishes in about a minute.
 
-Any value that starts with `TODO:` shows as a yellow "To fill" placeholder, and `node build.mjs` lists all of them.
+Any value that starts with `TODO:` is left off the public site. `node build.mjs` lists every gap, and `node build.mjs --drafts` shows them on the page as yellow "To fill" placeholders.
 
 ## Build locally
 ```
@@ -25,7 +25,8 @@ npx serve dist            # optional local preview
 
 ## Images
 - `assets/photo.jpg`: square headshot, picked up automatically.
-- `assets/og-image.png`: 1200 × 630 link-preview image for LinkedIn/WhatsApp.
+- `assets/og-image.png`: 1200 × 630 link-preview image for LinkedIn/WhatsApp (regenerate if your photo or title changes).
+- `assets/apple-touch-icon.png`: 180 × 180 home-screen icon.
 - `assets/Bryan-Wong-Resume.pdf`: public résumé without phone number or address.
 
 ## Rules for content

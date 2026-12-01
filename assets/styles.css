@@ -161,3 +161,30 @@ strong { font-weight: 650; }
   .card, .now, .edu li { border-color: #ccc; break-inside: avoid; }
   .section { padding-block: 16px 0; }
 }
+
+/* ===== Results strip ===== */
+.stats { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stats li { background: var(--surface); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.stats strong { font: 700 1.625rem/1.1 var(--font); letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stats span { font-size: .875rem; color: var(--muted); line-height: 1.45; }
+
+/* ===== Earlier experience (compact) ===== */
+.xp-more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.xp-more li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.xp-more time { font: .8125rem var(--mono); color: var(--muted); white-space: nowrap; }
+.xp-more p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 520px) { .xp-more li { grid-template-columns: 1fr; } }
+
+/* Projects: two even columns so four cards never leave an orphan */
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+.card { display: flex; flex-direction: column; }
+.card .tags { margin-top: auto; padding-top: 12px; }
+.stats { margin: 8px 0 24px; }
+@media (max-width: 560px) {
+  .trail { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats li { padding: 16px; }
+  .stats strong { font-size: 1.25rem; }
+  .stats span { font-size: .8125rem; }
+  .hero { padding-bottom: 16px; }
+}
