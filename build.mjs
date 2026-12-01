@@ -45,8 +45,13 @@ const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
         <span class="mono" aria-hidden="true">${esc(e.mono || monogram(e.org))}</span>
         <div class="xp__body">
           <div class="xp__head"><h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3><time>${esc(e.period)}</time></div>
-          <p>${text(e.summary || e.points[0])}</p>
-          ${e.points?.length ? `<details><summary>Details</summary><ul>${e.points.map((p) => `<li>${text(p)}</li>`).join("")}</ul>${tags(e.tags)}</details>` : ""}
+          ${(() => {
+            const key = e.key || [0];
+            const rest = e.points.filter((_, i) => !key.includes(i));
+            return `<ul class="xp__key">${key.map((i) => `<li>${text(e.points[i])}</li>`).join("")}</ul>
+          ${rest.length ? `<details><summary>More</summary><ul>${rest.map((p) => `<li>${text(p)}</li>`).join("")}</ul></details>` : ""}
+          ${tags(e.tags)}`;
+          })()}
         </div>
       </li>`;
 
@@ -130,7 +135,7 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
 <main id="main">
   <section class="hero wrap" id="top" aria-labelledby="hero-title">
     <div class="hero__text">
-      ${avatar}
+      <div class="hero__avatar-sm">${avatar}</div>
       <p class="eyebrow">${text(hero.eyebrow)}</p>
       <h1 id="hero-title">${text(hero.headline)}</h1>
       <p class="lede">${text(hero.intro)}</p>
@@ -140,7 +145,13 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
         ${resumeBtn}
       </div>
     </div>
-    ${heroArt ? `<div class="hero__art art">${heroArt}</div>` : ""}
+    ${heroArt ? `<div class="hero__art art">${heroArt}</div>` : photoPath ? `<div class="hero__photo"><img src="${esc(photoPath)}" alt="" width="400" height="400" decoding="async"></div>` : ""}
+  </section>
+
+  <section class="wrap" aria-label="Where I've worked">
+    <p class="brands__label">Experience at</p>
+    <ul class="brands">${mainXp.map((e) => `<li><a href="#exp-${slug(e.org)}"><span class="brand-name">${esc(e.org)}</span><span class="brand-role">${esc(e.role)} · ${esc(e.period.split("–").pop().trim().slice(-4))}</span></a></li>`).join("")}</ul>
+    ${moreXp.length ? `<p class="brands__more">Also ${moreXp.map((e) => esc(e.org)).join(" · ")}</p>` : ""}
   </section>
 
   ${highlights.length ? `<section class="wrap" aria-label="Selected results">

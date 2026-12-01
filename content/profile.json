@@ -23,8 +23,7 @@
   "hero": {
     "eyebrow": "NTU Mechanical Engineering · Robotics & Mechatronics",
     "headline": "Robots, simulation and **manufacturing data**.",
-    "intro": "Year-4 engineering student and NTU President Research Scholar. Interned at **Apple**, **A*STAR ARTC**, **Schaeffler** and **HP**.",
-    "art": "hero"
+    "intro": "Year-4 NTU engineering student and President Research Scholar, now on a 13-month digital-twin attachment at A*STAR ARTC."
   },
   "highlights": [
     {
@@ -92,7 +91,11 @@
         "Dashboards"
       ],
       "summary": "Quality analytics and dashboards for Apple Watch NPI and ramp.",
-      "mono": "Ap"
+      "mono": "Ap",
+      "key": [
+        1,
+        2
+      ]
     },
     {
       "org": "Schaeffler",
@@ -109,7 +112,11 @@
         "Vision Pro"
       ],
       "summary": "Humanoid pick-and-place in Isaac Lab, with Vision Pro teleoperation.",
-      "mono": "Sc"
+      "mono": "Sc",
+      "key": [
+        0,
+        1
+      ]
     },
     {
       "org": "A*STAR ARTC",
@@ -128,7 +135,11 @@
         "Simscape"
       ],
       "summary": "Vision calibration that took pick-and-place failures from ~50% to zero.",
-      "mono": "A*"
+      "mono": "A*",
+      "key": [
+        0,
+        2
+      ]
     },
     {
       "org": "Hewlett Packard",
@@ -144,7 +155,11 @@
         "Python"
       ],
       "summary": "XGBoost model on 250,000+ records to predict rejections.",
-      "mono": "HP"
+      "mono": "HP",
+      "key": [
+        0,
+        1
+      ]
     },
     {
       "org": "Seagate Technology",
