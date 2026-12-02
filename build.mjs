@@ -49,7 +49,8 @@ for (const e of experience) {
     const raw = await readFile(join(root, `assets/logos/${e.logo}.svg`), "utf8");
     const [, , , w, h] = (raw.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/) || []).map(Number);
     wordmark[e.org] = w / h > 3;
-    logos[e.org] = inlineSvg(raw, wordmark[e.org] ? "logo logo--word" : "logo");
+    // Explicit aspect-ratio so Safari sizes width:auto inline SVGs from the viewBox.
+    logos[e.org] = inlineSvg(raw, `${wordmark[e.org] ? "logo logo--word" : "logo"} logo--${e.logo}`).replace("<svg ", `<svg style="aspect-ratio:${w} / ${h}" `);
   }
 }
 // UI icons (mail, LinkedIn, GitHub) for the contact buttons.

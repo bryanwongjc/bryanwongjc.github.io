@@ -486,3 +486,19 @@ summary { font-size: .9375rem; }
   .brand-mark .logo--word { height: .875rem; }
   .brands--more li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* ===== Brand colours on logos (official hex; lighter variants keep contrast in dark mode) ===== */
+:root {
+  --c-hp: #0096d6; --c-seagate: #6ebe49; --c-st: #03234b; --c-schaeffler: #08954c;
+  --c-astar-1: #003087; --c-astar-2: #da291c; --c-apple: var(--ink); --c-shield: #4b5320;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-st: #3cb4e6; --c-astar-1: #5b8def; --c-schaeffler: #2fbf71; --c-shield: #9aa66a; } }
+:root[data-theme="dark"] { --c-st: #3cb4e6; --c-astar-1: #5b8def; --c-schaeffler: #2fbf71; --c-shield: #9aa66a; }
+.brand-mark .logo.logo--apple, .logo--apple { color: var(--c-apple); }
+.brand-mark .logo.logo--hp, .logo--hp { color: var(--c-hp); }
+.brand-mark .logo.logo--seagate, .logo--seagate { color: var(--c-seagate); }
+.brand-mark .logo.logo--stmicroelectronics, .logo--stmicroelectronics { color: var(--c-st); }
+.brand-mark .logo.logo--schaeffler, .logo--schaeffler { color: var(--c-schaeffler); }
+.brand-mark .logo.logo--shield, .logo--shield { color: var(--c-shield); }
+.logo .c-astar-1 { fill: var(--c-astar-1); }
+.logo .c-astar-2 { fill: var(--c-astar-2); }
