@@ -25,24 +25,6 @@
     "headline": "Robots, simulation and **manufacturing data**.",
     "intro": "Year-4 NTU engineering student and President Research Scholar, now on a 13-month digital-twin attachment at A*STAR ARTC."
   },
-  "highlights": [
-    {
-      "value": "~50% → 0",
-      "label": "pick-and-place failures · ARTC"
-    },
-    {
-      "value": "250,000+",
-      "label": "production records modelled · HP"
-    },
-    {
-      "value": "6 months",
-      "label": "quality engineering · Apple Watch"
-    },
-    {
-      "value": "0.0079 mm",
-      "label": "flatness vs 0.02 mm spec · SP FYP"
-    }
-  ],
   "nextChapter": {
     "label": "Now",
     "title": "Final-year project attachment at A*STAR ARTC",
@@ -96,7 +78,11 @@
         1,
         2
       ],
-      "logo": "apple"
+      "logo": "apple",
+      "result": {
+        "value": "#1",
+        "label": "team’s top-priority AI initiative"
+      }
     },
     {
       "org": "Schaeffler",
@@ -117,7 +103,12 @@
       "key": [
         0,
         1
-      ]
+      ],
+      "result": {
+        "value": "Vision Pro",
+        "label": "teleoperation for humanoid demos"
+      },
+      "logo": "schaeffler"
     },
     {
       "org": "A*STAR ARTC",
@@ -140,7 +131,12 @@
       "key": [
         0,
         2
-      ]
+      ],
+      "result": {
+        "value": "~50% → 0",
+        "label": "pick-and-place failures"
+      },
+      "logo": "astar"
     },
     {
       "org": "Hewlett Packard",
@@ -161,7 +157,11 @@
         0,
         1
       ],
-      "logo": "hp"
+      "logo": "hp",
+      "result": {
+        "value": "250,000+",
+        "label": "production records modelled"
+      }
     },
     {
       "org": "Seagate Technology",
@@ -177,7 +177,11 @@
       ],
       "additional": true,
       "summary": "Found and fixed a critical lapse on a 3,000-disk-a-day process.",
-      "logo": "seagate"
+      "logo": "seagate",
+      "result": {
+        "value": "3,000/day",
+        "label": "media disks on the fixed process"
+      }
     },
     {
       "org": "Singapore Armed Forces",
@@ -191,7 +195,12 @@
         "Leadership"
       ],
       "additional": true,
-      "summary": "Commando detachment medic; managed $200,000 of medical inventory."
+      "summary": "Commando detachment medic; managed $200,000 of medical inventory.",
+      "result": {
+        "value": "$200,000",
+        "label": "medical inventory managed"
+      },
+      "logo": "shield"
     },
     {
       "org": "STMicroelectronics",
@@ -206,7 +215,11 @@
       ],
       "additional": true,
       "summary": "98% process accuracy in cleanroom wafer production.",
-      "logo": "stmicroelectronics"
+      "logo": "stmicroelectronics",
+      "result": {
+        "value": "98%",
+        "label": "cleanroom process accuracy"
+      }
     }
   ],
   "projects": [

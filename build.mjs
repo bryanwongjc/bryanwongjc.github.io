@@ -41,12 +41,20 @@ const art = async (name) => (name && (await exists(`assets/art/${name}.svg`)) ? 
 const heroArt = await art(hero.art);
 // One-colour company logos from assets/logos/<name>.svg, inlined so they take the text colour.
 const logos = {};
+const wordmark = {}; // wide logos (e.g. Schaeffler) already spell the name, so the text name is hidden visually
+const inlineSvg = (svg, cls) => svg.trim().replace(/<title>.*?<\/title>/, "").replace(/\srole="img"/, "")
+  .replace("<svg ", `<svg class="${cls}" aria-hidden="true" focusable="false" fill="currentColor" `);
 for (const e of experience) {
   if (e.logo && (await exists(`assets/logos/${e.logo}.svg`))) {
-    logos[e.org] = (await readFile(join(root, `assets/logos/${e.logo}.svg`), "utf8")).trim()
-      .replace(/<title>.*?<\/title>/, "").replace("<svg ", '<svg class="logo" aria-hidden="true" focusable="false" fill="currentColor" ');
+    const raw = await readFile(join(root, `assets/logos/${e.logo}.svg`), "utf8");
+    const [, , , w, h] = (raw.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/) || []).map(Number);
+    wordmark[e.org] = w / h > 3;
+    logos[e.org] = inlineSvg(raw, wordmark[e.org] ? "logo logo--word" : "logo");
   }
 }
+// UI icons (mail, LinkedIn, GitHub) for the contact buttons.
+const icon = async (n) => ((await exists(`assets/icons/${n}.svg`)) ? inlineSvg(await readFile(join(root, `assets/icons/${n}.svg`), "utf8"), "ico") : "");
+const icons = { mail: await icon("mail"), linkedin: await icon("linkedin"), github: await icon("github") };
 const projectArt = await Promise.all(projects.map((p) => art(p.art)));
 const monogram = (org) => org.replace(/[^A-Za-z* ]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
@@ -63,6 +71,14 @@ const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
         </div>
       </li>`;
 
+// One tile per employer: logo, name, role and year, then that job's headline result,
+// so every number sits inside the company it belongs to.
+const brandTile = (e) => `<li><a href="#exp-${slug(e.org)}">
+      <span class="brand-mark"><span class="logo-slot">${logos[e.org] || `<span class="logo-mono">${esc(e.mono || monogram(e.org))}</span>`}</span><span class="brand-name${wordmark[e.org] ? " sr-only" : ""}">${esc(e.org)}</span></span>
+      <span class="brand-role">${esc(e.role)} · ${esc(e.period.split("–").pop().trim().slice(-4))}</span>
+      ${e.result ? `<span class="brand-result"><strong>${esc(e.result.value)}</strong><span>${text(e.result.label)}</span></span>` : ""}
+    </a></li>`;
+
 // ---------- sections ----------
 const photoPath = has(person.photo) ? person.photo : (await exists("assets/photo.jpg")) ? "assets/photo.jpg" : null;
 if (isTodo(person.photo) && !photoPath) todos.push(person.photo.slice(5).trim());
@@ -71,7 +87,7 @@ const avatar = photoPath
   : `<div class="avatar avatar--initials" role="img" aria-label="${esc(person.name)}">${esc(person.initials)}</div>`;
 
 const emailBtn = has(person.email)
-  ? `<button class="btn" type="button" data-copy="${esc(person.email)}">Copy email</button><span class="sr-status" role="status" aria-live="polite"></span>`
+  ? `<button class="btn" type="button" data-copy="${esc(person.email)}">${icons.mail}<span>Copy email</span></button><span class="sr-status" role="status" aria-live="polite"></span>`
   : drafts ? text(person.email) : "";
 const resumeBtn = has(person.resumePdf)
   ? `<a class="btn btn--ghost" href="${esc(person.resumePdf)}">Résumé (PDF)</a>`
@@ -149,22 +165,19 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
       <p class="lede">${text(hero.intro)}</p>
       <div class="actions">
         ${emailBtn}
-        ${has(person.linkedin) ? `<a class="btn btn--ghost" href="${esc(person.linkedin)}" rel="me noopener">LinkedIn</a>` : ""}
+        ${has(person.linkedin) ? `<a class="btn btn--ghost" href="${esc(person.linkedin)}" rel="me noopener">${icons.linkedin}<span>LinkedIn</span></a>` : ""}
+        ${has(person.github) ? `<a class="btn btn--ghost" href="${esc(person.github)}" rel="me noopener">${icons.github}<span>GitHub</span></a>` : ""}
         ${resumeBtn}
       </div>
     </div>
     ${heroArt ? `<div class="hero__art art">${heroArt}</div>` : photoPath ? `<div class="hero__photo"><img src="${esc(photoPath)}" alt="" width="400" height="400" decoding="async"></div>` : ""}
   </section>
 
-  <section class="wrap" aria-label="Where I've worked">
-    <p class="brands__label">Experience at</p>
-    <ul class="brands">${mainXp.map((e) => `<li><a href="#exp-${slug(e.org)}"><span class="brand-mark"><span class="logo-slot">${logos[e.org] || ""}</span><span class="brand-name">${esc(e.org)}</span></span><span class="brand-role">${esc(e.role)} · ${esc(e.period.split("–").pop().trim().slice(-4))}</span></a></li>`).join("")}</ul>
-    ${moreXp.length ? `<p class="brands__more">Also ${moreXp.map((e) => esc(e.org)).join(" · ")}</p>` : ""}
+  <section class="wrap" aria-labelledby="brands-title">
+    <h2 class="brands__label" id="brands-title">Experience at</h2>
+    <ul class="brands">${mainXp.map(brandTile).join("")}</ul>
+    ${moreXp.length ? `<ul class="brands brands--more" aria-label="Earlier">${moreXp.map(brandTile).join("")}</ul>` : ""}
   </section>
-
-  ${highlights.length ? `<section class="wrap" aria-label="Selected results">
-    <ul class="stats">${highlights.map((h) => `<li><strong>${esc(h.value)}</strong><span>${text(h.label)}</span></li>`).join("")}</ul>
-  </section>` : ""}
 
   <section class="wrap section" id="projects" aria-labelledby="proj-title">
     <h2 class="section__title" id="proj-title">Selected work</h2>
@@ -226,18 +239,13 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
     </ul>
   </section>
 
-  <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Let's talk.</h2>
-    <p class="lede">${text(data.contactBlurb)}</p>
-    <div class="actions">
-      ${emailBtn}
-      ${has(person.linkedin) ? `<a class="btn btn--ghost" href="${esc(person.linkedin)}" rel="me noopener">LinkedIn</a>` : ""}
-      ${has(person.github) ? `<a class="btn btn--ghost" href="${esc(person.github)}" rel="me noopener">GitHub</a>` : ""}
-    </div>
-  </section>
 </main>
 
-<footer class="foot wrap">
+<footer class="foot wrap" id="contact" aria-labelledby="contact-title">
+  <div class="foot__cta">
+    <h2 id="contact-title">Let's talk.</h2>
+    <p>${text(data.contactBlurb)} ${has(person.email) ? `<a href="mailto:${esc(person.email)}">${esc(person.email)}</a>` : ""}</p>
+  </div>
   <p>© <span data-year>${new Date().getFullYear()}</span> ${esc(person.name)} (${esc(person.legalName)}) · ${esc(person.location)}</p>
   <p><a href="#top">Back to top ↑</a></p>
 </footer>
