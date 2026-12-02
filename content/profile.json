@@ -95,7 +95,8 @@
       "key": [
         1,
         2
-      ]
+      ],
+      "logo": "apple"
     },
     {
       "org": "Schaeffler",
@@ -159,7 +160,8 @@
       "key": [
         0,
         1
-      ]
+      ],
+      "logo": "hp"
     },
     {
       "org": "Seagate Technology",
@@ -174,7 +176,8 @@
         "Process engineering"
       ],
       "additional": true,
-      "summary": "Found and fixed a critical lapse on a 3,000-disk-a-day process."
+      "summary": "Found and fixed a critical lapse on a 3,000-disk-a-day process.",
+      "logo": "seagate"
     },
     {
       "org": "Singapore Armed Forces",
@@ -202,7 +205,8 @@
         "Semiconductor"
       ],
       "additional": true,
-      "summary": "98% process accuracy in cleanroom wafer production."
+      "summary": "98% process accuracy in cleanroom wafer production.",
+      "logo": "stmicroelectronics"
     }
   ],
   "projects": [

@@ -39,10 +39,18 @@ const moreXp = experience.filter((e) => e.additional);
 // Inline SVG illustrations from assets/art/<name>.svg so they follow the light/dark theme.
 const art = async (name) => (name && (await exists(`assets/art/${name}.svg`)) ? (await readFile(join(root, `assets/art/${name}.svg`), "utf8")).trim() : "");
 const heroArt = await art(hero.art);
+// One-colour company logos from assets/logos/<name>.svg, inlined so they take the text colour.
+const logos = {};
+for (const e of experience) {
+  if (e.logo && (await exists(`assets/logos/${e.logo}.svg`))) {
+    logos[e.org] = (await readFile(join(root, `assets/logos/${e.logo}.svg`), "utf8")).trim()
+      .replace(/<title>.*?<\/title>/, "").replace("<svg ", '<svg class="logo" aria-hidden="true" focusable="false" fill="currentColor" ');
+  }
+}
 const projectArt = await Promise.all(projects.map((p) => art(p.art)));
 const monogram = (org) => org.replace(/[^A-Za-z* ]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const xpItem = (e) => `<li class="xp__item" id="exp-${slug(e.org)}">
-        <span class="mono" aria-hidden="true">${esc(e.mono || monogram(e.org))}</span>
+        <span class="mono" aria-hidden="true">${logos[e.org] || esc(e.mono || monogram(e.org))}</span>
         <div class="xp__body">
           <div class="xp__head"><h3>${esc(e.role)} <span class="at">· ${esc(e.org)}</span></h3><time>${esc(e.period)}</time></div>
           ${(() => {
@@ -150,7 +158,7 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
 
   <section class="wrap" aria-label="Where I've worked">
     <p class="brands__label">Experience at</p>
-    <ul class="brands">${mainXp.map((e) => `<li><a href="#exp-${slug(e.org)}"><span class="brand-name">${esc(e.org)}</span><span class="brand-role">${esc(e.role)} · ${esc(e.period.split("–").pop().trim().slice(-4))}</span></a></li>`).join("")}</ul>
+    <ul class="brands">${mainXp.map((e) => `<li><a href="#exp-${slug(e.org)}"><span class="brand-mark"><span class="logo-slot">${logos[e.org] || ""}</span><span class="brand-name">${esc(e.org)}</span></span><span class="brand-role">${esc(e.role)} · ${esc(e.period.split("–").pop().trim().slice(-4))}</span></a></li>`).join("")}</ul>
     ${moreXp.length ? `<p class="brands__more">Also ${moreXp.map((e) => esc(e.org)).join(" · ")}</p>` : ""}
   </section>
 
@@ -197,7 +205,7 @@ ${drafts ? '<meta name="robots" content="noindex">' : ""}
       ${mainXp.map(xpItem).join("")}
     </ol>
     ${moreXp.length ? `<h3 class="sub">Earlier</h3>
-    <ul class="xp-more">${moreXp.map((e) => `<li id="exp-${slug(e.org)}"><div><strong>${esc(e.role)}</strong> · ${esc(e.org)}</div><time>${esc(e.period)}</time></li>`).join("")}</ul>` : ""}
+    <ul class="xp-more">${moreXp.map((e) => `<li id="exp-${slug(e.org)}"><div>${logos[e.org] ? `<span class="mini-logo">${logos[e.org]}</span>` : ""}<strong>${esc(e.role)}</strong> · ${esc(e.org)}</div><time>${esc(e.period)}</time></li>`).join("")}</ul>` : ""}
   </section>
 
   <section class="wrap section" id="skills" aria-labelledby="skills-title">
